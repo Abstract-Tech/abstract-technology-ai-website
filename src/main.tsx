@@ -5,7 +5,12 @@ import { createRoot } from "react-dom/client";
 import { routeTree } from "./routeTree.gen";
 import "./styles.css";
 
-const router = createRouter({ routeTree, defaultPreload: "intent", scrollRestoration: true, defaultViewTransition: true });
+const router = createRouter({
+  routeTree,
+  defaultPreload: "intent",
+  scrollRestoration: true,
+  defaultViewTransition: true,
+});
 
 declare module "@tanstack/react-router" {
   interface Register {

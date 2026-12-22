@@ -145,8 +145,7 @@ function StudioPage() {
               "You keep control. The AI Studio drafts; you decide. Every step - the audience definition, the learning outcomes, each section, each unit — needs your approval before it’s added. Nothing is exported or published without you.\n\nThink of it as a very fast instructional-design assistant that always waits for the green light.",
           },
           {
-            question:
-              "How does it fit with my existing Open edX setup?",
+            question: "How does it fit with my existing Open edX setup?",
             answer:
               "The Studio installs alongside your Open edX platform and exports finished outlines straight into it, as proper course structure - not a text document you then have to re-type. Your existing templates, branding and XBlocks are untouched.",
           },

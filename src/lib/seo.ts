@@ -1,6 +1,8 @@
 import seo from "@/seo.json";
 
-const SITE_URL = (import.meta.env.VITE_SITE_URL ?? "https://abstract-technology.ai").replace(/\/$/, "");
+const SITE_URL = (
+  import.meta.env.VITE_SITE_URL ?? "https://abstract-technology.ai"
+).replace(/\/$/, "");
 
 export function pageHead(path: keyof typeof seo.pages) {
   const p = seo.pages[path];
