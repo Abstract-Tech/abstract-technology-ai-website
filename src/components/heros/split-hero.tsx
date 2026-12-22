@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { ProductNumber } from "@/components/site-layout";
 import { MotionSection } from "@/components/motion/motion-section";
 import { backgroundVariants, type BackgroundVariant } from "@/lib/background-variants";
-import { cn } from "@/lib/utils";
 
 type SplitHeroProps = {
   eyebrow: ReactNode;

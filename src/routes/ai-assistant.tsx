@@ -10,7 +10,7 @@ import { TableBlock } from "@/components/blocks/table";
 import { TextBlock } from "@/components/blocks/text";
 import { ProductHero } from "@/components/heros/product-hero";
 import { pageHead } from "@/lib/seo";
-import { PageShell, ProductNumber } from "@/components/site-layout";
+import { PageShell } from "@/components/site-layout";
 
 export const Route = createFileRoute("/ai-assistant")({
   head: () => pageHead("/ai-assistant"),
