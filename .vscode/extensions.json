@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "antfu.vite",
+    "bradlc.vscode-tailwindcss",
+    "esbenp.prettier-vscode",
+    "oxc.oxc-vscode",
+    "TypeScriptTeam.native-preview",
+    "github.vscode-github-actions"
+  ]
+}
