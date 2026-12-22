@@ -20,7 +20,7 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="border-b border-border bg-background/95">
+    <header className="site-header border-b border-border bg-background/95">
       <div className="site-shell flex min-h-20 flex-wrap items-center justify-between gap-5 py-3">
         <BrandMark />
         <button
@@ -73,11 +73,11 @@ export function SiteFooter() {
   );
 }
 
-export function PageShell({ children }: { children: ReactNode }) {
+export function PageShell({ children, mainClassName = "" }: { children: ReactNode; mainClassName?: string }) {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader />
-      <main>{children}</main>
+      <main className={`flex-1 ${mainClassName}`}>{children}</main>
       <SiteFooter />
     </div>
   );
