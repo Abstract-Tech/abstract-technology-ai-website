@@ -34,3 +34,14 @@ for (const [path, p] of Object.entries(seo.pages)) {
 
 // GitHub Pages serves 404.html for unknown URLs; the app then renders its not-found page.
 writeFileSync("dist/404.html", html.replace(/<title>.*?<\/title>/, "<title>Page not found | Abstract Technology AI</title>"));
+
+// Former page names, still linked from outside. A static host cannot send a 301.
+for (const [from, to] of [
+  ["assistant", "/ai-assistant"],
+  ["studio", "/ai-studio"],
+]) {
+  writeFileSync(
+    `dist/${from}.html`,
+    `<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="${site}${to}"><script>location.replace("${to}" + location.search + location.hash)</script><noscript><meta http-equiv="refresh" content="0;url=${to}"></noscript><a href="${to}">Moved here</a>`,
+  );
+}
