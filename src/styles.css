@@ -604,3 +604,25 @@
     animation: none;
   }
 }
+
+/* Sections fade in on scroll (MotionSection). */
+.scroll-reveal {
+  transition:
+    opacity 1.2s ease-out,
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.scroll-reveal:not([data-shown]) {
+  opacity: 0;
+}
+.scroll-reveal[data-animation="rise"]:not([data-shown]) {
+  transform: translateY(22px);
+}
+.scroll-reveal[data-animation="slide-left"]:not([data-shown]) {
+  transform: translateX(-28px);
+}
+.scroll-reveal[data-animation="slide-right"]:not([data-shown]) {
+  transform: translateX(28px);
+}
+.scroll-reveal[data-animation="scale"]:not([data-shown]) {
+  transform: scale(0.97);
+}

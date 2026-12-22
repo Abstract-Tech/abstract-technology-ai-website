@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 
 import { BlockHeader } from "@/components/blocks/block-header";
 import { MotionSection } from "@/components/motion/motion-section";
@@ -65,28 +64,24 @@ export function FaqBlock({
                       +
                     </span>
                   </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{
-                          duration: 0.35,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                        className="overflow-hidden"
-                      >
-                        <div className="mt-4 max-w-3xl space-y-4 text-muted-foreground">
-                          {answer
-                            .split(/\n\n+/)
-                            .map((paragraph, paragraphIndex) => (
-                              <p key={paragraphIndex}>{paragraph}</p>
-                            ))}
-                        </div>
-                      </motion.div>
+                  <div
+                    className={cn(
+                      "grid transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "invisible grid-rows-[0fr] opacity-0",
                     )}
-                  </AnimatePresence>
+                  >
+                    <div className="overflow-hidden">
+                      <div className="mt-4 max-w-3xl space-y-4 text-muted-foreground">
+                        {answer
+                          .split(/\n\n+/)
+                          .map((paragraph, paragraphIndex) => (
+                            <p key={paragraphIndex}>{paragraph}</p>
+                          ))}
+                      </div>
+                    </div>
+                  </div>
                 </div>
               );
             })}
