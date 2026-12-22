@@ -1,4 +1,5 @@
-export type BackgroundVariant = "default" | "surface" | "muted" | "primary" | "accent";
+export type BackgroundVariant =
+  "default" | "surface" | "muted" | "primary" | "accent";
 
 export const backgroundVariants: Record<BackgroundVariant, string> = {
   default: "bg-background",

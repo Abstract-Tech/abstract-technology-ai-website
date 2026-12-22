@@ -33,28 +33,15 @@ export function ProductHero({
   bgVariant = "default",
 }: ProductHeroProps) {
   return (
-    <MotionSection
-      animation="fade"
-      className={backgroundVariants[bgVariant]}
-    >
+    <MotionSection animation="fade" className={backgroundVariants[bgVariant]}>
       <div className="site-shell page-intro">
         <div className="intro-copy">
-          <ProductNumber className="text-accent">
-            {eyebrow}
-          </ProductNumber>
+          <ProductNumber className="text-accent">{eyebrow}</ProductNumber>
           <h1 className="display-title mt-8">{title}</h1>
           <p className="intro-lede">{description}</p>
           {ctaLabel ? (
-            <Button
-              asChild
-              size="lg"
-              className="mt-8 w-full sm:w-auto"
-            >
-              <a
-                href={ctaHref}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+            <Button asChild size="lg" className="mt-8 w-full sm:w-auto">
+              <a href={ctaHref} target="_blank" rel="noopener noreferrer">
                 {ctaLabel} <ArrowRight aria-hidden="true" />
               </a>
             </Button>

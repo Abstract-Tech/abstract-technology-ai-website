@@ -2,8 +2,11 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const seo = JSON.parse(readFileSync("src/seo.json", "utf8"));
-const site = (process.env.VITE_SITE_URL ?? "https://abstract-technology.ai").replace(/\/$/, "");
-const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const site = (
+  process.env.VITE_SITE_URL ?? "https://abstract-technology.ai"
+).replace(/\/$/, "");
+const esc = (s) =>
+  s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const html = readFileSync("dist/index.html", "utf8");
 
 for (const [path, p] of Object.entries(seo.pages)) {
@@ -33,7 +36,13 @@ for (const [path, p] of Object.entries(seo.pages)) {
 }
 
 // GitHub Pages serves 404.html for unknown URLs; the app then renders its not-found page.
-writeFileSync("dist/404.html", html.replace(/<title>.*?<\/title>/, "<title>Page not found | Abstract Technology AI</title>"));
+writeFileSync(
+  "dist/404.html",
+  html.replace(
+    /<title>.*?<\/title>/,
+    "<title>Page not found | Abstract Technology AI</title>",
+  ),
+);
 
 // Former page names, still linked from outside. A static host cannot send a 301.
 for (const [from, to] of [
