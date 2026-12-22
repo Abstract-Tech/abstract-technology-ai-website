@@ -5,14 +5,16 @@ const { pages } = JSON.parse(readFileSync("src/seo.json", "utf8"));
 const read = (file) => (existsSync(file) ? readFileSync(file, "utf8") : "");
 const problems = [];
 const expect = (ok, message) => ok || problems.push(message);
-const fileFor = (path) =>
-  path === "/" ? "dist/index.html" : `dist${path}.html`;
+// Both forms must exist, so that a URL works with and without a trailing slash.
+const filesFor = (path) =>
+  path === "/"
+    ? ["dist/index.html"]
+    : [`dist${path}.html`, `dist${path}/index.html`];
 
 for (const [path, { title }] of Object.entries(pages)) {
-  expect(
-    read(fileFor(path)).includes(title),
-    `${path}: no prerendered page with its title`,
-  );
+  for (const file of filesFor(path)) {
+    expect(read(file).includes(title), `${file}: no prerendered page`);
+  }
 }
 
 const sitemap = read("dist/sitemap.xml");
@@ -28,10 +30,12 @@ for (const [from, to] of [
   ["assistant", "/ai-assistant"],
   ["studio", "/ai-studio"],
 ]) {
-  expect(
-    read(`dist/${from}.html`).includes(`location.replace("${to}"`),
-    `/${from}: no redirect`,
-  );
+  for (const file of filesFor(`/${from}`)) {
+    expect(
+      read(file).includes(`location.replace("${to}"`),
+      `${file}: no redirect`,
+    );
+  }
 }
 
 for (const file of ["dist/404.html", "dist/CNAME", "dist/robots.txt"]) {
