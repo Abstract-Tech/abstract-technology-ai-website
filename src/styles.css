@@ -314,3 +314,13 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Page transition: the router wraps navigation in a View Transition. The header stays put. */
+.site-header { view-transition-name: site-header; }
+@keyframes page-out { to { opacity: 0; transform: translateY(-8px); filter: blur(4px); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(16px); filter: blur(4px); } }
+::view-transition-old(root) { animation: page-out 180ms ease-in both; }
+::view-transition-new(root) { animation: page-in 360ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}

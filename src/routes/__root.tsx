@@ -1,11 +1,12 @@
 import { createRootRoute, HeadContent, Link, Outlet } from "@tanstack/react-router";
 
+import { PageShell } from "@/components/site-layout";
 import { Button } from "@/components/ui/button";
 
 function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
+    <PageShell mainClassName="flex items-center justify-center">
+      <div className="max-w-md px-4 py-24 text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -15,7 +16,7 @@ function NotFound() {
           <Link to="/">Go home</Link>
         </Button>
       </div>
-    </div>
+    </PageShell>
   );
 }
 
