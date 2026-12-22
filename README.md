@@ -14,7 +14,7 @@ Use pnpm only: npm is rejected through `engines`, and Corepack reads the version
 
 ## Checks
 
-`pnpm check` runs the Prettier and oxlint checks, `pnpm build` includes the type check. The pre-commit hook lints and formats staged files, the pre-push hook runs both commands, and pull requests run them as the `Lint` and `Build` jobs.
+`pnpm check` runs the Prettier and oxlint checks and the tests, `pnpm build` includes the type check. The pre-commit hook lints and formats staged files, the pre-push hook runs both commands, and pull requests run them as the `Lint` and `Build` jobs.
 
 ## Deployment
 
