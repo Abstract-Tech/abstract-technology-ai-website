@@ -1,6 +1,5 @@
 import seo from "@/seo.json";
 
-// ponytail: set VITE_SITE_URL in Vercel to the real .ai domain
 const SITE_URL = (import.meta.env.VITE_SITE_URL ?? "https://abstract-technology.ai").replace(/\/$/, "");
 
 export function pageHead(path: keyof typeof seo.pages) {
