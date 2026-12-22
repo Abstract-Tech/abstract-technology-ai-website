@@ -4,7 +4,7 @@
 
 ```bash
 pnpm dev       # http://localhost:5173
-pnpm build     # vite build, prerender, then tsc (needs the generated route tree)
+pnpm build     # vite build, prerender, check dist/ (scripts/check-dist.mjs), then tsc
 pnpm check     # Prettier check and oxlint
 pnpm format    # fix formatting
 pnpm lint

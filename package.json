@@ -6,7 +6,7 @@
   "packageManager": "pnpm@10.33.2",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender-meta.mjs && tsc --noEmit",
+    "build": "vite build && node scripts/prerender-meta.mjs && node scripts/check-dist.mjs && tsc --noEmit",
     "preview": "vite preview",
     "lint": "oxlint --deny-warnings",
     "format": "prettier --write .",
