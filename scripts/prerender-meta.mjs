@@ -1,5 +1,5 @@
 // Social crawlers don't run JS, so bake each page's <head> meta into static HTML after build.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 
 const seo = JSON.parse(readFileSync("src/seo.json", "utf8"));
 const site = (process.env.VITE_SITE_URL ?? "https://abstract-technology.ai").replace(/\/$/, "");
@@ -28,7 +28,9 @@ for (const [path, p] of Object.entries(seo.pages)) {
   const out = html
     .replace(/<title>.*?<\/title>/, `<title>${esc(p.title)}</title>`)
     .replace("</head>", `    ${tags.join("\n    ")}\n  </head>`);
-  const file = path === "/" ? "dist/index.html" : `dist${path}/index.html`;
-  if (path !== "/") mkdirSync(`dist${path}`, { recursive: true });
-  writeFileSync(file, out);
+  // GitHub Pages serves /ai-studio from ai-studio.html, without a redirect.
+  writeFileSync(path === "/" ? "dist/index.html" : `dist${path}.html`, out);
 }
+
+// GitHub Pages serves 404.html for unknown URLs; the app then renders its not-found page.
+writeFileSync("dist/404.html", html.replace(/<title>.*?<\/title>/, "<title>Page not found | Abstract Technology AI</title>"));
