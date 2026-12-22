@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import studioImage from "@/assets/ai-studio-course-architect.png";
-import assistantPreview from "@/assets/ai-assistant-preview.png";
+import studioImage from "@/assets/ai-studio-course-architect.webp";
+import assistantPreview from "@/assets/ai-assistant-preview.webp";
 import { FaqBlock } from "@/components/blocks/faq";
 import { CtaBlock } from "@/components/blocks/cta";
 import { ImageTextBlock } from "@/components/blocks/image-text";
