@@ -20,7 +20,8 @@ A client-rendered single-page app on a static host: no server code, forms, envir
 
 - Routes are files in `src/routes/`. Pages use `PageShell` (`components/site-layout.tsx`) and are assembled from `components/blocks/` and `components/heros/`.
 - `src/seo.json` holds title, description and share image per page. `src/lib/seo.ts` applies it at runtime and `scripts/prerender-meta.mjs` writes it into static HTML, because social crawlers do not run JavaScript.
-- The prerender script also writes `404.html` (which renders the app's not-found page) and redirects for the former `/assistant` and `/studio` URLs. GitHub Pages serves `/ai-studio` from `dist/ai-studio.html`.
+- The prerender script also writes `404.html` (which renders the app's not-found page) and redirects for the former `/assistant` and `/studio` URLs. Each is written twice (`ai-studio.html` and `ai-studio/index.html`), so URLs work with and without a trailing slash.
+- Animations are plain CSS; there is no animation library.
 - A new page needs a route file, an entry in `src/seo.json` and a line in `public/sitemap.xml`.
 - Page navigation fades through the View Transitions API (`defaultViewTransition` in `src/main.tsx`, animations at the end of `src/styles.css`).
 - `VITE_SITE_URL` overrides the canonical origin; the default is production.

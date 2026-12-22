@@ -1,5 +1,5 @@
 // Social crawlers don't run JS, so bake each page's <head> meta into static HTML after build.
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const seo = JSON.parse(readFileSync("src/seo.json", "utf8"));
 const site = (
@@ -7,6 +7,13 @@ const site = (
 ).replace(/\/$/, "");
 const esc = (s) =>
   s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+// GitHub Pages serves /page from page.html and /page/ from page/index.html.
+const writePage = (path, content) => {
+  mkdirSync(`dist${path}`, { recursive: true });
+  writeFileSync(`dist${path}.html`, content);
+  writeFileSync(`dist${path}/index.html`, content);
+};
+
 const html = readFileSync("dist/index.html", "utf8");
 
 for (const [path, p] of Object.entries(seo.pages)) {
@@ -31,8 +38,8 @@ for (const [path, p] of Object.entries(seo.pages)) {
   const out = html
     .replace(/<title>.*?<\/title>/, `<title>${esc(p.title)}</title>`)
     .replace("</head>", `    ${tags.join("\n    ")}\n  </head>`);
-  // GitHub Pages serves /ai-studio from ai-studio.html, without a redirect.
-  writeFileSync(path === "/" ? "dist/index.html" : `dist${path}.html`, out);
+  if (path === "/") writeFileSync("dist/index.html", out);
+  else writePage(path, out);
 }
 
 // GitHub Pages serves 404.html for unknown URLs; the app then renders its not-found page.
@@ -49,8 +56,8 @@ for (const [from, to] of [
   ["assistant", "/ai-assistant"],
   ["studio", "/ai-studio"],
 ]) {
-  writeFileSync(
-    `dist/${from}.html`,
+  writePage(
+    `/${from}`,
     `<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="${site}${to}"><script>location.replace("${to}" + location.search + location.hash)</script><noscript><meta http-equiv="refresh" content="0;url=${to}"></noscript><a href="${to}">Moved here</a>`,
   );
 }
